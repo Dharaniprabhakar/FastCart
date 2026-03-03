@@ -1,5 +1,5 @@
 server:
-  port: 8083
+  port: ${PORT:8083}
 
 spring:
   application:
@@ -21,17 +21,20 @@ spring:
       enabled: true
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    properties:
+      "[security.protocol]": ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
+      "[sasl.mechanism]": ${KAFKA_SASL_MECHANISM:PLAIN}
+      "[sasl.jaas.config]": ${KAFKA_SASL_JAAS_CONFIG:}
 
-# 🧭 Eureka Client Configuration
 eureka:
   client:
-    register-with-eureka: true          # registers this service
-    fetch-registry: true                # fetches registry info to discover other services
+    register-with-eureka: true
+    fetch-registry: true
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true
